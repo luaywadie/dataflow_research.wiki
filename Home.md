@@ -4,5 +4,6 @@ The purpose of our research is to implement a domain specific functional program
 
 ## Table of Contents
 * **Theory** - IN PROGRESS...
-* **Tools** - IN PROGRESS
-**NOTE: This page is to serve as a sort of starting point when looking for quick reference on something. There should be a link to each page **
+* **Tools** - IN PROGRESS..
+
+**NOTE: This page is to serve as a sort of starting point when looking for quick reference on something. There should be a link to each page**
