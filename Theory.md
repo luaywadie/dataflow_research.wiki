@@ -71,9 +71,14 @@ With a recursive-descent parser, it is important to make sure to avoid left recu
 An LL(1) parser is a parser that reads from *L*eft-to-right, and descends in to
 rules from *L* left to right, making decisions on which rule to pursue by looking only 1 token ahead. If it were to look ahead 2 tokens, it would be LL(2). In general, if a parser can look *k* tokens ahead to decide which rule to follow, it is considered an LL(*k*) parser. One important point to note is that the *k* value is fixed. Other parsers can use a variable amount of lookahead. In fact, the ANTLR tool uses something called ALL(*), which allows for this. **TODO: This will be discussed later.**
 
-## Lexer/Parser Design
+When determining which alternative of a rule to pursue, the parser must decide which rule has potential to match based on the lookahead tokens. For each rule, something called a lookahead set must be computed. A *lookahead set* is simply the set of tokens that can begin a given alternative. The lookahead set is formed by the union of two other sets, called first and follow. *First* is just the set of symbols that can begin the right hand side of a rule. Most of the time this is enough to determine the lookahead set, however if a rule can be matched by the empty token, then we must also use follow to determine the lookahead set. *Follow* is the set of tokens that may follow the empty token when the empty token is matched. A more formal description of the first and follow sets can be found [here](http://www.cs.nuim.ie/~jpower/Courses/Previous/parsing/node48.html).
 
-# Glossary:
+An LL(*k*) parser is deterministic, meaning that it must be able to differentiate between rules using only the number of tokens that it can look ahead, without backing up and trying a new alternative. This means that the lookahead sets of each rule in a grammar must be disjoint. In an LL(*k*) parser, in order for the lookahead sets to be disjoint between rules, up to the first *k - 1* tokens may match between rules, but the *k*th token must be different. The consequences of this are that having more tokens of lookahead makes for a more powerful parser, because it can recognize a larger set of valid sentences.
+
+Grammars may be contorted to avoid this problem through a strategy called left factorization. *Left factorization* is done by creating a single alternative that begins with the common parts of the rule, then having an alternative between only the parts that differ between the original alternatives.
+
+
+# Quick Reference Glossary:
 **language:** A set of valid sentences; a set of valid statements, expressions,
 etc.
 
