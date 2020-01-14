@@ -53,7 +53,9 @@
 
 **follow set:**: The first token that may follow the empty token in the application of a rule.
 
+**deterministic parser:** A parser that makes only one decision on which alternative to attempt to match; does not back up upon failing to match the chosen alternative.
 
+**non-deterministic (backtracking) parser:** A parser which, upon failing to match with one alternative of a rule, can back up to try and match a different alternative.
 
 
 
@@ -100,6 +102,8 @@ An *LL(1)* parser is a parser that reads from *L*eft-to-right, and descends in t
 
 When determining which alternative of a rule to pursue, the parser must decide which rule has potential to match based on the lookahead tokens. For each rule, something called a lookahead set must be computed. A *lookahead set* is simply the set of tokens that can begin a given alternative. The lookahead set is formed by the union of two other sets, called first and follow. *First* is just the set of symbols that can begin the right hand side of a rule. Most of the time this is enough to determine the lookahead set, however if a rule can be matched by the empty token, then we must also use follow to determine the lookahead set. *Follow* is the set of tokens that may follow the empty token when the empty token is matched. A more formal description of the first and follow sets can be found [here](http://www.cs.nuim.ie/~jpower/Courses/Previous/parsing/node48.html).
 
-An LL(*k*) parser is deterministic, meaning that it must be able to differentiate between rules using only the number of tokens that it can look ahead, without backing up and trying a new alternative. This means that the lookahead sets of each rule in a grammar must be disjoint. In an LL(*k*) parser, in order for the lookahead sets to be disjoint between rules, up to the first *k - 1* tokens may match between rules, but the *k*th token must be different. The consequences of this are that having more tokens of lookahead makes for a more powerful parser, because it can recognize a larger set of valid sentences.
+LL parsers only work when the lookahead sets of rule alternatives are disjoint (meaning the lookahead sets have nothing in common). Parsing decisions are considered deterministic in this case that the lookahead sets are disjoint, because the parser can make a decision on which alternative to follow given the amount of lookahead it has. *Deterministic parsers* make one definite decision on which alternative to follow. Once a parser decided to follow an alternative, it continues until all tokens and nonterminals have been matched, or an error occurs. It may not go back and try to match a different alternative. Contrary to this, a *non-deterministic parser*, also know as a *backtracking parser*, backs to attempt matching a different alternative if it fails to match a given alternative. We are not using a backtracking parser, so there will be no more details given of them here.
+
+One consequence of having a deterministic parser is that having more tokens of lookahead increases the power of the parser. That is, with more tokens of lookahead, a parser can recognize a larger set of languages. Because they do not backtrack, they are also more efficient than backtracking parsers,
 
 Grammars may be contorted to avoid this problem through a strategy called left factorization. *Left factorization* is done by creating a single alternative that begins with the common parts of the rule, then having an alternative between only the parts that differ between the original alternatives.
