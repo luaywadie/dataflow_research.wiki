@@ -3,6 +3,8 @@
 
 **scanning/lexing:** The process of assembling tokens from a stream of characters.
 
+**parsing/syntactic analysis:** The process of checking whether given inputs are valid in a given language; outputs a parse tree.
+
 **lexical specification:** The rules used to form valid tokens for a given language; used by a parser generator to generate a scanner.
 
 **scanner:** Software that reads input characters and constructs tokens.
@@ -57,6 +59,7 @@
 
 **non-deterministic (backtracking) parser:** A parser which, upon failing to match with one alternative of a rule, can back up to try and match a different alternative.
 
+**left factorization:** The process of converting a nondeterministic grammar to a deterministic one by combining multiple alternatives resulting in non-determinism in to a single alternative where the common starting tokens still appear at the beginning, but the rest of the different rules are expressed as nested alternatives.
 
 
 **parsing/syntax analysis**: The process of matching sequences of tokens to
@@ -104,6 +107,6 @@ When determining which alternative of a rule to pursue, the parser must decide w
 
 LL parsers only work when the lookahead sets of rule alternatives are disjoint (meaning the lookahead sets have nothing in common). Parsing decisions are considered deterministic in this case that the lookahead sets are disjoint, because the parser can make a decision on which alternative to follow given the amount of lookahead it has. *Deterministic parsers* make one definite decision on which alternative to follow. Once a parser decided to follow an alternative, it continues until all tokens and nonterminals have been matched, or an error occurs. It may not go back and try to match a different alternative. Contrary to this, a *non-deterministic parser*, also know as a *backtracking parser*, backs to attempt matching a different alternative if it fails to match a given alternative. We are not using a backtracking parser, so there will be no more details given of them here.
 
-One consequence of having a deterministic parser is that having more tokens of lookahead increases the power of the parser. That is, with more tokens of lookahead, a parser can recognize a larger set of languages. Because they do not backtrack, they are also more efficient than backtracking parsers,
+In the case that a rule has been written in a nondeterministic manner, the problem can be remedied by rewriting the rule using *left factorization*. This works similarly to factorization in math. If you have multiple productions that have the same lookahead set, you start by combining them in to to a single rule where you have factored out the common tokens. Once you have placed these common tokens at the beginning (factored them), you list alternatives to follow for the rest of the rule.
 
-Grammars may be contorted to avoid this problem through a strategy called left factorization. *Left factorization* is done by creating a single alternative that begins with the common parts of the rule, then having an alternative between only the parts that differ between the original alternatives.
+One consequence of having a deterministic parser is that having more tokens of lookahead increases the power of the parser. That is, with more tokens of lookahead, a parser can recognize a larger set of languages. With enough lookahead, the contortion of grammar by left factorization can be avoided.
