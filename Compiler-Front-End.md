@@ -79,7 +79,7 @@ down version of the parse tree.
 # Compiler Front End
 The front-end of a compiler is the scanner and parser. The scanner creates tokens, which are used by the parser to make sure that a program is valid in a given language. The output of the front end is an *abstract syntax tree (AST)*, which is used by the back end.
 
-Most of the information here was obtained from Terrence Parr's book, *Language Implementation Patterns*, which can be found [here](https://pragprog.com/book/tpdsl/language-implementation-patterns). What is written here is a *very* condensed version of that book, since the intention here is just a quick reference guide. Reading the book will give a much more in depth look at the topics.
+Most of the information here was obtained from Terrence Parr's book, *Language Implementation Patterns*, which can be found [here](https://pragprog.com/book/tpdsl/language-implementation-patterns). What is written here is a *very* condensed version of the first 4 chapters of that book, since the intention here is just a quick reference guide, not a full discussion of the topics. Reading the book will give a much more in depth look at the topics, with examples.
 
 Although we will not be writing a scanner or parser by hand for this project (we are using the *parser generator* tool [ANTLR](https://www.antlr.org/), which was also built by Terrence Parr), this section will talk a little bit about implementation patterns for scanners and parsers. This is done both for in the interest of completeness, but also because an understanding of the internals of a scanner/parser may help motivate design choices for the lexical and syntactic specifications.
 
