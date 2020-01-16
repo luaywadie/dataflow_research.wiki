@@ -27,22 +27,22 @@ This quick reference guide corresponds to chapter 2 of *The Definitive ANTLR4 Re
 - Are used by ALL grammars (and are part of the ANTLR4 source code)
 - Parse tree manipulation is all done through Java code, (no ANTLR specific syntax that must be learned)
 - Some core ANTLR classes
-..1. **CharStream:** The input string, broken up by character; input to the lexer
-..2. **TokenStream**: Output of lexer, input of parser; stream of input tokens; points to character indices in CharStream, rather than copying the actual characters (saves memory)
-..3. **ParseTree:** Interface from which RuleNode and TerminalNode implement
-..4. **RuleNode:** Interface for the ANTLR generated *Context* classes (parse tree interior nodes)
-..5. **TerminalNode:** Simply holds the Token object; leaf nodes of parse tree
-..6. **ParseTreeWalker:** Class that walks the parse tree; calls the enter<RuleName>() and Exit<RuleName> methods on *all* nodes of the tree (see below)
+.. 1. **CharStream:** The input string, broken up by character; input to the lexer
+.. 2. **TokenStream**: Output of lexer, input of parser; stream of input tokens; points to character indices in CharStream, rather than copying the actual characters (saves memory)
+.. 3. **ParseTree:** Interface from which RuleNode and TerminalNode implement
+.. 4. **RuleNode:** Interface for the ANTLR generated *Context* classes (parse tree interior nodes)
+.. 5. **TerminalNode:** Simply holds the Token object; leaf nodes of parse tree
+.. 6. **ParseTreeWalker:** Class that walks the parse tree; calls the enter<RuleName>() and Exit<RuleName> methods on *all* nodes of the tree (see below)
 
 ## ANTLR Generated Classes
 - Some classes are specific to the grammar (are generated when ANTLR is run on the grammar file
 - **<RuleName>Context:** Contains data relevant to the matching of grammar rules
 
-..- One generated for each rule (<RuleName>) in the grammar;
+.. - One generated for each rule (<RuleName>) in the grammar;
 
-..- implements the *RuleNode* interface
+.. - implements the *RuleNode* interface
 
-..- References to the start and stop token indices of of the *entire* phrase
+.. - References to the start and stop token indices of of the *entire* phrase
 
 
 ### Parse Tree Listeners
@@ -50,29 +50,42 @@ This quick reference guide corresponds to chapter 2 of *The Definitive ANTLR4 Re
 
 - Just callback methods for what to do when the ParseTreeWalker visits each node
 
+- <GrammarName>Listener is an interface which contains enter<RuleName>() and exit<RuleName>() methods for each rule node
+
+- <GrammarName>BaseVisitor provides default (empty) implementation of <GrammarNameVisitor> so that not all node types need to have visitation code
+
 - ParseTreeWalker.walk() method automatically walks the tree (starting at the root note) by performing depth- first traversal
 
-- Default implementation of the interface also generated (so not all nodes need to have enter/exit methods)
-
-..- Takes instance of a class that implements the ParseTreeListener interface, and the (root of the) parse tree (a <RootRuleName>Context object)
+.. - Takes instance of a class that implements the ParseTreeListener interface, and the (root of the) parse tree (a <RootRuleName>Context object)
 
 - ParseTreeWalker.walk() does the following when encountering a node of <RuleType> (<RuleType>Context class):
 
-..1. Calls enter<RuleName>()
+.. 1. Calls enter<RuleName>()
 
-..2. Visits *all* children of the node (where the same process is again performed)
+.. 2. Visits *all* children of the node (where the same process is again performed)
 
-..3. Calls exit<RuleName>
+.. 3. Calls exit<RuleName>
 
-- **Advantage:** All nodes are automatically visited by the ParseTreeWalker (so you don't forget to visit any, and you don't have to manually traverse the tree)
+- **Advantage (over visitor):** All nodes are automatically visited by the ParseTreeWalker (so you don't forget to visit any, and you don't have to manually traverse the tree)
 
-- **Disadvantage:** Gives no control over how to go about traversing the tree (can only traverse by depth first)
+- **Disadvantage (to visitor):** Gives no control over how to go about traversing the tree (can only traverse by depth first)
 
 ### Parse Tree Visitors
 - Leverages the visitor design pattern
 
-- Must add the "- visitor" option when running ANTLR on a grammar to generate all relevant visitor classes
+- Must add the "-visitor" option when running ANTLR on a grammar to generate all relevant visitor classes
 
-- <GrammarName>Visitor is the interface which contains visit() methods for each rule node (in the format visit<RuleName>)
+- <GrammarName>Visitor is an interface which contains visit() methods for each rule node (in the format visit<RuleName>)
 
--
+- <GrammarName>BaseVisitor provides default (empty) implementation of <GrammarNameVisitor> so that not all node types need to have visitation code
+
+- Once an instance of a class implementing <GrammarName>Visitor is created, begin walking the tree by calling visit<RootNodeName> on the root note of the parse tree, which will then traverse the tree however the implementing class specifies
+
+- **Advantage (over listener):** Total control over which nodes are walked, and how the tree should be walked
+
+- **Disadvantage (to listener):** Does not automatically visit all child nodes (must be explicitly coded in to parent node visit methods), which could cause problems if visitation of the children nodes is accidentally left out
+
+---
+
+### Why do we need to visit the parse tree nodes?
+Likely only to create the abstract syntax tree (AST). Most (if not all) actual processing will be done on the AST.
