@@ -13,6 +13,9 @@ This quick reference guide corresponds to chapter 2 of *The Definitive ANTLR4 Re
 
 **ambiguity:** When there is more than 1 legitimate leftmost derivation of an input sentence/phrase.
 
+# Installing ANTLR4
+Instructions [here](https://github.com/antlr/antlr4/blob/master/doc/getting-started.md)
+
 # Ambiguity
 - Can not be handled by computers
 - Occurs when there are 2 or more legitimate derivations of an input
