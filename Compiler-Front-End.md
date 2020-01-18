@@ -107,14 +107,14 @@ down version of the parse tree.
 
 - Creates intermediate representation of the program (called concrete syntax tree (CST), or parse tree)
 
-... - Interior nodes are the rule names
+  - Interior nodes are the rule names
 
-... - Leaf nodes are the tokens
+  - Leaf nodes are the tokens
 
-... - Not used directly by back end, first converted to AST
+  - Not used directly by back end, first converted to AST
 
 - Abstract syntax tree (AST) is a stripped down version of the CST that only holds information relevant to the semantics of the program
-... - Used by back end
+  - Used by back end
 
 - Syntactic structure defined by grammar rules
 
@@ -125,7 +125,7 @@ down version of the parse tree.
 ### Left Recursion
 - *Left recursion* must be avoided in recursive-descent parsers
 
-... - Occurs when a rule references itself before it can consume any tokens
+  - Occurs when a rule references itself before it can consume any tokens
 
 - ANTLR can handle direct left recursive grammars, but not *indirect left-recursive* ones (more about this in the sections on ANTLR)
 
@@ -143,9 +143,9 @@ down version of the parse tree.
 
 - Lookahead set is the set of tokens that may begin an *alternative* of a rule
 
-... - Formed by union of *first* and *follow sets* (see glossary)
+  - Formed by union of *first* and *follow sets* (see glossary)
 
-... - More about first and follow sets [here](http://www.cs.nuim.ie/~jpower/Courses/Previous/parsing/node48.html)
+  - More about first and follow sets [here](http://www.cs.nuim.ie/~jpower/Courses/Previous/parsing/node48.html)
 
 - LL parsers only work when lookahead sets of alternatives are disjoint (*deterministic*)
 
