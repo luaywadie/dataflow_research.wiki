@@ -1,6 +1,4 @@
 #Overview
-This quick reference guide corresponds to chapter 2 of *The Definitive ANTLR4 Reference* by Terrence Parr. This is just a quick guide to some of the concepts discussed there, so this is not a substitute for reading the chapter. It contains more in depth explanation of concepts. The ANTLR source code is also very well commented, so that is also a great reference to learn from.
-
 - ANTLR generates recursive descent parsers
 - Uses adaptive LL(\*) (ALL(\*)) parsing algorithm, which means it can use different amounts of lookahead in different situations
 
@@ -30,22 +28,22 @@ Instructions [here](https://github.com/antlr/antlr4/blob/master/doc/getting-star
 - Are used by ALL grammars (and are part of the ANTLR4 source code)
 - Parse tree manipulation is all done through Java code, (no ANTLR specific syntax that must be learned)
 - Some core ANTLR classes
-.. 1. **CharStream:** The input string, broken up by character; input to the lexer
-.. 2. **TokenStream**: Output of lexer, input of parser; stream of input tokens; points to character indices in CharStream, rather than copying the actual characters (saves memory)
-.. 3. **ParseTree:** Interface from which RuleNode and TerminalNode implement
-.. 4. **RuleNode:** Interface for the ANTLR generated *Context* classes (parse tree interior nodes)
-.. 5. **TerminalNode:** Simply holds the Token object; leaf nodes of parse tree
-.. 6. **ParseTreeWalker:** Class that walks the parse tree; calls the enter<RuleName>() and Exit<RuleName> methods on *all* nodes of the tree (see below)
+  1. **CharStream:** The input string, broken up by character; input to the lexer
+  2. **TokenStream**: Output of lexer, input of parser; stream of input tokens; points to character indices in CharStream, rather than copying the actual characters (saves memory)
+  3. **ParseTree:** Interface from which RuleNode and TerminalNode implement
+  4. **RuleNode:** Interface for the ANTLR generated *Context* classes (parse tree interior nodes)
+  5. **TerminalNode:** Simply holds the Token object; leaf nodes of parse tree
+  6. **ParseTreeWalker:** Class that walks the parse tree; calls the enter<RuleName>() and Exit<RuleName> methods on *all* nodes of the tree (see below)
 
 ## ANTLR Generated Classes
 - Some classes are specific to the grammar (are generated when ANTLR is run on the grammar file
 - **<RuleName>Context:** Contains data relevant to the matching of grammar rules
 
-.. - One generated for each rule (<RuleName>) in the grammar;
+  - One generated for each rule (<RuleName>) in the grammar;
 
-.. - implements the *RuleNode* interface
+  - implements the *RuleNode* interface
 
-.. - References to the start and stop token indices of of the *entire* phrase
+  - References to the start and stop token indices of of the *entire* phrase
 
 
 ### Parse Tree Listeners
@@ -59,15 +57,15 @@ Instructions [here](https://github.com/antlr/antlr4/blob/master/doc/getting-star
 
 - ParseTreeWalker.walk() method automatically walks the tree (starting at the root note) by performing depth- first traversal
 
-.. - Takes instance of a class that implements the ParseTreeListener interface, and the (root of the) parse tree (a <RootRuleName>Context object)
+  - Takes instance of a class that implements the ParseTreeListener interface, and the (root of the) parse tree (a <RootRuleName>Context object)
 
 - ParseTreeWalker.walk() does the following when encountering a node of <RuleType> (<RuleType>Context class):
 
-.. 1. Calls enter<RuleName>()
+  1. Calls enter<RuleName>()
 
-.. 2. Visits *all* children of the node (where the same process is again performed)
+  2. Visits *all* children of the node (where the same process is again performed)
 
-.. 3. Calls exit<RuleName>
+  3. Calls exit<RuleName>
 
 - **Advantage (over visitor):** All nodes are automatically visited by the ParseTreeWalker (so you don't forget to visit any, and you don't have to manually traverse the tree)
 
