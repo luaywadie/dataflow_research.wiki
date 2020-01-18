@@ -77,45 +77,76 @@ from the input which is relevant to the semantics of the input; it is a stripped
 down version of the parse tree.
 
 # Compiler Front End
-The front-end of a compiler is the scanner and parser. The scanner creates tokens, which are used by the parser to make sure that a program is valid in a given language. The output of the front end is an *abstract syntax tree (AST)*, which is used by the back end.
+- Compiler front-end refers to the scanner and parser
 
-Most of the information here was obtained from Terrence Parr's book, *Language Implementation Patterns*, which can be found [here](https://pragprog.com/book/tpdsl/language-implementation-patterns). What is written here is a *very* condensed version of the first 4 chapters of that book, since the intention here is just a quick reference guide, not a full discussion of the topics. Reading the book will give a much more in depth look at the topics, with examples.
+- Scanner creates tokens, which are used by the parser
 
-Although we will not be writing a scanner or parser by hand for this project (we are using the *parser generator* tool [ANTLR](https://www.antlr.org/), which was also built by Terrence Parr), this section will talk a little bit about implementation patterns for scanners and parsers. This is done both for in the interest of completeness, but also because an understanding of the internals of a scanner/parser may help motivate design choices for the lexical and syntactic specifications.
+- The output of the front end is an *abstract syntax tree (AST)*
+
+- For this project we are not writing the front end by hand, but instead by a parser generator called **ANTLR4**
+
+- Performs lexical and syntactic analysis (whereas backend handles semantic analysis, optimization, and code generation)
 
 ## Scanning
-*Scanning* is essentially the process of transforming a sequence of characters in to a sequence of tokens. *Tokens* are the most basic units used to convey meaning in a program. The rules for forming tokens (called *lexical rules* or the *lexical specification*) that are part of a language can be thought of almost like syntax at the character level. A common way of expressing these rules is to use regular expressions.
+- Scanning transforms a sequence of characters into tokens
 
-For example, we can specify identifier tokens in the following (informal) way:
-  `ID : letter (letter or number)*`
+- Tokens are like words in natural language
 
-Practically, the job of a scanner is to emit tokens for a parser to use. The scanner will read each character one at a time and see which (if any) of the lexical rules the input matches. Once it finds a match, it will construct a token object. The object will tell what type of token it is (e.g., is it a number, identifier, etc?), and will hold a string representation of the token, constructed from the characters that matched the rule.
+- Lexical specification tells us what the different types of words are, and the form they can take
 
-In an object-oriented context, a scanner can be implemented as a class. For each type of token (rule), a method will be added to the class which checks to see if the input follows that rule. If it does, it will construct a token.
+- E.g., we can specify identifier tokens informally like this: `ID : letter (letter or number)*`
 
-It should be noted that tokens are typically created as needed by the parser, rather than all at once.
+- Emits tokens to be consumed by the parser
+
+- Created tokens contain information about the type of token it is (ID, number, etc.), and the string that forms the token
+
+- Scanner can be implemented as class with methods for each lexical rule
 
 ## Parsing
-Parsing is similar to scanning, but rather than forming structures from characters, it forms structures from whole tokens. The structures formed can be thought of much like sentences. The output of the parse operation is an intermediate representation of the program, which is easier to work with than raw text. This output is a tree data structure, and can be either a concrete syntax tree (CST) or abstract syntax tree (AST). See the book mentioned above, `Language Implementation Patterns` for more information, as well as examples.
+- Analyzes structure of a program (syntactic analysis) from tokens
 
-As scanning is based on lexical rules, parsing is based on syntactic rules. Syntactic rules are often specified by a grammar (as is the case for this project). A *grammar*  specifies the format of valid structures in the language.
+- Creates intermediate representation of the program (called concrete syntax tree (CST), or parse tree)
 
-### Implementation
-Also like a scanner, it can be implemented as a class, where each rule is expressed as a method of the class. In this project we are using a *recursive-descent parser*. This means that each rule method may call other methods, including itself. This means that a syntax rule may be built out of a combination of other syntax rules.
+... - Interior nodes are the rule names
+
+... - Leaf nodes are the tokens
+
+... - Not used directly by back end, first converted to AST
+
+- Abstract syntax tree (AST) is a stripped down version of the CST that only holds information relevant to the semantics of the program
+... - Used by back end
+
+- Syntactic structure defined by grammar rules
+
+- Can be implemented as class, with methods for each rule in the grammar
+
+- This project will use a *recursive-descent* parser generated by the ANTLR parser generator
 
 ### Left Recursion
-With a recursive-descent parser, it is important to make sure to avoid left recursion when defining syntax rules. *Left recursion* occurs when a rule directly calls itself before consuming any tokens. This does not mean that a rule may not refer to itself, but it must at least consume 1 token before calling itself. This will otherwise result in an endless call to itself. There are parsers that can handle left recursion, but they won't be discussed here. Though ANTLR will create a top down parser, we can actually write a left recursive grammar. ANTLR will automatically rewrite directly left-recursive rules for us. They must be *directly left recursive* (where the rule refers itself directly), as opposed to *indirectly left recursive* (where rule A immediately refers to rule B which immediately refers back to rule A, before consuming any tokens).
+- *Left recursion* must be avoided in recursive-descent parsers
+
+... - Occurs when a rule references itself before it can consume any tokens
+
+- ANTLR can handle direct left recursive grammars, but not *indirect left-recursive* ones (more about this in the sections on ANTLR)
 
 ### LL Parser
-An *LL(1)* parser is a parser that reads from *L*eft-to-right, and descends in to rules from *L* left to right, making decisions on which rule to pursue by looking only 1 token ahead. If it were to look ahead 2 tokens, it would be LL(2). In general, if a parser can look *k* tokens ahead to decide which rule to follow, it is considered an LL(*k*) parser. One important point to note is that the *k* value is fixed. Other parsers can use a variable amount of lookahead. In fact, the ANTLR tool uses something called ALL(*), which allows for this. **TODO: This will be discussed later.**
+- Reads *l*eft to right, creates parse tree from *l*eftmost derivation
+
+- A form of recursive-descent parser
+
+- LL(1) parser uses 1 *lookahead token*, LL(2) uses 2, LL(*k*) uses K, etc.
+
+- ANTLR generates parsers with adaptive amounts of lookahead (more on this in the sections about ANTLR)
 
 ### Lookahead Sets and Determinism
-When determining which alternative of a rule to pursue, the parser must decide which rule has potential to match based on the lookahead tokens. For each rule, something called a lookahead set must be computed. A *lookahead set* is simply the set of tokens that can begin a given alternative. The lookahead set is formed by the union of two other sets, called first and follow. *First* is just the set of symbols that can begin the right hand side of a rule. Most of the time this is enough to determine the lookahead set, however if a rule can be matched by the empty token, then we must also use follow to determine the lookahead set. *Follow* is the set of tokens that may follow the empty token when the empty token is matched. A more formal description of the first and follow sets can be found [here](http://www.cs.nuim.ie/~jpower/Courses/Previous/parsing/node48.html).
+- Parser makes decision about which rule to follow based on lookahead token(s)
 
-LL parsers only work when the lookahead sets of rule alternatives are disjoint (meaning the lookahead sets have nothing in common). Parsing decisions are considered deterministic in this case that the lookahead sets are disjoint, because the parser can make a decision on which alternative to follow given the amount of lookahead it has. *Deterministic parsers* make one definite decision on which alternative to follow. Once a parser decided to follow an alternative, it continues until all tokens and nonterminals have been matched, or an error occurs. It may not go back and try to match a different alternative. Contrary to this, a *non-deterministic parser*, also know as a *backtracking parser*, backs to attempt matching a different alternative if it fails to match a given alternative. We are not using a backtracking parser, so there will be no more details given of them here.
+- Lookahead set is the set of tokens that may begin an *alternative* of a rule
 
-In the case that a rule has been written in a nondeterministic manner, the problem can be remedied by rewriting the rule using *left factorization*. This works similarly to factorization in math. If you have multiple productions that have the same lookahead set, you start by combining them in to to a single rule where you have factored out the common tokens. Once you have placed these common tokens at the beginning (factored them), you list alternatives to follow for the rest of the rule.
+... - Formed by union of *first* and *follow sets* (see glossary)
 
-One consequence of having a deterministic parser is that having more tokens of lookahead increases the power of the parser. That is, with more tokens of lookahead, a parser can recognize a larger set of languages. With enough lookahead, the contortion of grammar by left factorization can be avoided.
+... - More about first and follow sets [here](http://www.cs.nuim.ie/~jpower/Courses/Previous/parsing/node48.html)
 
-The book *Language Implementation Patterns* has a great explanation of lookahead sets, as well as left factorization.
+- LL parsers only work when lookahead sets of alternatives are disjoint (*deterministic*)
+
+- *Nondeterministic* grammars can be rewritten using [*left factorization*](https://stackoverflow.com/questions/15194142/difference-between-left-factoring-and-left-recursion)
