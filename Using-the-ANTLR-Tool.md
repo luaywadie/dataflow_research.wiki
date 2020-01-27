@@ -31,6 +31,7 @@ CharStream stream = CharStreams.fromFileName(fileName);
 BufferedTokenStream tokenStream = new BufferedTokenStream(lexer);
 <GrammarName>Parser parser = new <GrammarName>Parser(tokenStream);
 // get the root CST node
+// if you want to start at some other rule for some reason, replace root() with that rule's method
 ArithmeticParserParser.RootContext cstRoot = parser.root();
 
 //... do whatever you want with the parse tree (from the root)
