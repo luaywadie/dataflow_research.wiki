@@ -1,15 +1,12 @@
 # Writing Grammar Files
 - File must begin with: *grammar <GrammarName>;*
-
 - Parser rules begin with lowercase letters, and by convention, all letters should be lowercase
-
 - Lexer rules being with uppercase letters, and by convention, all letters should be uppercase
-
   - specify lexer rules with regular-expression-like syntax, e.g:
 
-    - * means 0 or more
+    - \* means 0 or more
 
-    - + means 1 or more
+    - \+ means 1 or more
 
     - [a-zA-Z] means any single letter
 
@@ -34,5 +31,5 @@
 - Grammars may be split in to separate lexer and parser grammar files
 
   - Lexer grammar file will need to begin with: *lexer grammar <LexerGrammarName>* to differentiate from parser grammar
-  
+
   - Import lexer grammar in the parser grammar with: *import <LexerGrammarName>*

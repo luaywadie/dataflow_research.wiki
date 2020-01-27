@@ -17,7 +17,7 @@ Instructions [here](https://github.com/antlr/antlr4/blob/master/doc/getting-star
 5. Integrate in to program
 
 * Integrating In To Program
-```
+```java
 import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.*;
 import org.antlr.v4.runtime.BufferedTokenStream;

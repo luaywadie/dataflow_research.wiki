@@ -5,8 +5,7 @@ The purpose of our research is to implement a domain specific functional program
 ## Table of Contents
 * [Theory](https://github.com/luaywadie/dataflow_research/wiki/Compiler-Front-End)
 * **The ANTLR Tool**
-  - (Using the ANTLR Tool)[https://github.com/luaywadie/dataflow_research/wiki/Using-the-ANTLR-Tool]
-  - [ANTLR4 Basics](https://github.com/luaywadie/dataflow_research/wiki/ANTLR4-Basics)
+  - [Using the ANTLR Tool](https://github.com/luaywadie/dataflow_research/wiki/Using-the-ANTLR-Tool)
   - [ANTLR Classes](https://github.com/luaywadie/dataflow_research/wiki/ANTLR-Classes)
   - [Writing ANTLR Grammars](https://github.com/luaywadie/dataflow_research/wiki/Writing-ANTLR-Grammars)
 
