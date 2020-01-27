@@ -1,3 +1,6 @@
+# Installing ANTLR4
+Instructions [here](https://github.com/antlr/antlr4/blob/master/doc/getting-started.md)
+
 # Running the Tool From the Command Line
 - Command line options can be found [here](https://github.com/antlr/antlr4/blob/master/doc/tool-options.md)
 
