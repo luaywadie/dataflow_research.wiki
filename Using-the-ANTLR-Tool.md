@@ -8,7 +8,7 @@ Instructions [here](https://github.com/antlr/antlr4/blob/master/doc/getting-star
 
 1. cd into the directory that the grammar file is in
 
-2. Run the parser generator with: antlr4 <GrammarName>.g4 \[options\]
+2. Run the parser generator with: antlr4 \<GrammarName\>.g4 \[options\]
 
 3. Compile the generated classes: javac *.java
 
