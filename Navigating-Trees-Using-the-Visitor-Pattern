@@ -1,0 +1,4 @@
+# Overview
+- Visitor pattern is used by ANTLR when the -visitor option is added when running the tool (generates \<GrammarName\>Visitor and \<GrammarName\>BaseVisitor)
+- In this project, the AST will be created using the visitor pattern (by visiting the *CST*), as well as for operations on the AST (by visiting the *AST*)
+- [This](https://www.youtube.com/watch?v=TeZqKnC2gvA) is an excellent video for understanding the visitor pattern (and why it's necessary in a language like Java)

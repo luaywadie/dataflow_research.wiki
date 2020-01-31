@@ -1,6 +1,8 @@
 # DATAVIEW<sup>f</sup>
 ## Objective
-The purpose of our research is to implement a domain specific functional programming language for use with the [DATAVIEW](https://github.com/shiyonglu/DATAVIEW) scientific workflow management system. This wiki will act as both a comprehensive quick reference guide for us as, as well as a way to help new team members and anyone else interested understand the theory and tools we are using for the project. In addition, it should help make clear roughly what progress has been made, and what still needs to be done.
+The purpose of our research is to implement a domain specific functional programming language for use with the [DATAVIEW](https://github.com/shiyonglu/DATAVIEW) scientific workflow management system.
+
+The goal of this wiki is both to serve as a reference and starting point for learning about all of the necessary ideas and tools that are going in to this project.
 
 ## Table of Contents
 * [Theory](https://github.com/luaywadie/dataflow_research/wiki/Compiler-Front-End)
