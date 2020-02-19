@@ -10,15 +10,15 @@
 - *One* per workflow
 - Steps:
 
-  0. Create input file(s) that the workflow will acquire the data to be operated on
+  1. Create input file(s) that the workflow will acquire the data to be operated on
 
-  1. *(Optional, recommended)* Define String constants for the names of the input file(s) and output file(s) so that IO files can be easily swapped out
+  2. *(Optional, recommended)* Define String constants for the names of the input file(s) and output file(s) so that IO files can be easily swapped out
 
-  2. *(Optional)* Define any constants that may be relevant to the whole workflow
+  3. *(Optional)* Define any constants that may be relevant to the whole workflow
 
-  3. Implement the constructor, where you initialize the *wins* and *wouts* arrays (arrays of Objects), which are the workflow inputs and outputs respectively
+  4. Implement the constructor, where you initialize the *wins* and *wouts* arrays (arrays of Objects), which are the workflow inputs and outputs respectively
 
-  4. Override the data.models.Workflow.design() method
+  5. Override the data.models.Workflow.design() method
     * Instantiate tasks using the *addTask()* or *addTasks()* methods
     * Create edges between these tasks using the *addEdge()* or *addEdges_\<pattern\>()* methods
     * Take special ca
