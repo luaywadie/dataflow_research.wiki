@@ -53,9 +53,7 @@
 - Two interfaces (name choice arbitrary)
 
     1. **Visitor** – Interface which contains a(n overloaded) visit() method signature for each class that will implement the *Element* interface
-
         – Is passed in to the accept method of the object we want to perform action on
   
     2. **Element** – Interface which contains an accept() method
-        
-- Takes a *Visitor* and calls that visitor's accept method with *this* as its argument
+        - Takes a *Visitor* and calls that visitor's accept method with *this* as its argument
