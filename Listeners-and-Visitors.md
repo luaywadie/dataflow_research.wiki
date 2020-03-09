@@ -44,3 +44,16 @@
 - **Advantage (over listener):** Total control over which nodes are walked, and how the tree should be walked
 
 - **Disadvantage (to listener):** Does not automatically visit all child nodes (must be explicitly coded in to parent node visit methods), which could cause problems if visitation of the children nodes is accidentally left out
+
+## Visitor Pattern
+- Allows adding functionality to a class without actually changing the class
+
+– A [great explanation](https://www.youtube.com/watch?v=TeZqKnC2gvA) of the visitor pattern
+
+- Two interfaces (name choice arbitrary)
+
+    1. **Visitor** – Interface which contains a(n overloaded) visit() method signature for each class that will implement the *Element* interface
+        – Is passed in to the accept method of the object we want to perform action on
+  
+    2. **Element** – Interface which contains an accept() method
+        - Takes a *Visitor* and calls that visitor's accept method with *this* as its argument
