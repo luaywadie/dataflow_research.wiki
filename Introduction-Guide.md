@@ -1,0 +1,6 @@
+# What is the Dataview Framework?
+- It is a framework which enables the user (Scientist) or developers to create an interconnected system which functions in terms of Workflows / Tasks. This type of system can be made to serve many purposes and applications, for example: The clustering algorithm (K-means) can be made by interconnecting Tasks together according to the algorithm such that steps within the algorithm can be converted into their own Task(s).
+## Terminology
+- __Workflow:__ This is the core structure that handles how each Task connects with other variant Tasks as well as keeping global variables that each Task can use when executing.
+- __Task:__ A Task is an instance of a specific part from an algorithm that executes a pre-defined function created by the user / developer. Each Task must have an Input Port(s) and an Output Port(s) (Discussed later) that regulate the flow of data between them. Within this framework, data that is transmitted between Tasks is stored within files called _Intermediate Files_.
+- __Intermediate File:__ This type of file is generated between Tasks that contains the data output from the previous Task. Conventionally, these files are auto-generated with their name beginning with the Tasks name followed by an @ symbol and their respective instance number. 
