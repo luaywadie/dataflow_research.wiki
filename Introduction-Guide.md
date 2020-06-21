@@ -6,4 +6,4 @@
 - __Input / Output Ports:__ These ports can be defined differently depending on the format of the data being transmitted through the _Intermediate File_. Currently, the Dataview framework supports: _MathMatrix_, _MathVector_, _int_, _double_, _String_, _BigFile_, _HashMap_, _Table_. Each one has its own Class which is utilized to manipulate the data for processing.
 - __Intermediate File:__ This type of file is generated between Tasks that contains the data output from the previous Task. Conventionally, these files are auto-generated with their name beginning with the Tasks name followed by an @ symbol and their respective instance number.
 ## Workflow Demonstration
-![](https://raw.githubusercontent.com/luaywadie/dataflow_research/master/wiki_uploads/workflow_demo_final.png)
+![](https://raw.githubusercontent.com/luaywadie/dataflow_research/master/wiki_uploads/workflow_demo_final_v1.png)
