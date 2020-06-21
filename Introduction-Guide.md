@@ -3,4 +3,6 @@
 ## Terminology
 - __Workflow:__ This is the core structure that handles how each Task connects with other variant Tasks as well as keeping global variables that each Task can use when executing.
 - __Task:__ A Task is an instance of a specific part from an algorithm that executes a pre-defined function created by the user / developer. Each Task must have an Input Port(s) and an Output Port(s) (Discussed later) that regulate the flow of data between them. Within this framework, data that is transmitted between Tasks is stored within files called _Intermediate Files_.
-- __Intermediate File:__ This type of file is generated between Tasks that contains the data output from the previous Task. Conventionally, these files are auto-generated with their name beginning with the Tasks name followed by an @ symbol and their respective instance number. 
+- __Input / Output Ports:__ These ports can be defined differently depending on the format of the data being transmitted through the _Intermediate File_. Currently, the Dataview framework supports: _MathMatrix_, _MathVector_, _int_, _double_, _String_, _BigFile_, _HashMap_, _Table_. Each one has its own Class which is utilized to manipulate the data for processing.
+- __Intermediate File:__ This type of file is generated between Tasks that contains the data output from the previous Task. Conventionally, these files are auto-generated with their name beginning with the Tasks name followed by an @ symbol and their respective instance number.
+## Edge(s) Structure
